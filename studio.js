@@ -1,14 +1,14 @@
-/* ====== K-POP LINGUA 2.0 (v35): СОЦСЕТЬ LUNA4, ПОЛНОЭКРАННЫЙ РЕДАКТОР ОБРАЗА, ПОЛКА КУБКОВ МЕСЯЦА, ЧИСТАЯ ЛИГА И МАГАЗИН ====== */
+/* ====== K-POP LINGUA 2.0 (v36): ФИКС ЛИГИ, КРУПНЫЙ РЕДАКТОР, АЧИВКИ, ИНСТА-СТОРИС И ЖИВАЯ ЛИЧКА ====== */
 (function () {
   /* ====== 1. ГЕРОИ LUNA4, СЮЖЕТНАЯ СОЦСЕТЬ, УРОВНИ И ЛИГИ ====== */
   const HEROES = [
-    { id: 'mina', name: 'Мина', role: 'Лидер • LUNA4', color: '#D97742', bg: '#FDE8D8', hair: '#4A352C', outfit: '#3D312A', img: 'img/chars/mina.webp', initial: 'М' },
-    { id: 'yuna', name: 'Юна',  role: 'Макнэ • LUNA4', color: '#52A368', bg: '#E3F3E8', hair: '#2B211E', outfit: '#52A368', img: 'img/chars/yuna.webp', initial: 'Ю' },
-    { id: 'kai',  name: 'Кай',  role: 'Продюсер • LUNA4', color: '#5B7C99', bg: '#E3EDF5', hair: '#3B2F2F', outfit: '#5B7C99', img: 'img/chars/kai.webp', initial: 'К' },
-    { id: 'sora', name: 'Сора', role: 'Вокал • LUNA4', color: '#B56576', bg: '#F7E4E8', hair: '#5C3A42', outfit: '#B56576', img: 'img/chars/sora.webp', initial: 'С' }
+    { id: 'mina', name: 'Мина', role: 'Лидер • LUNA4', color: '#D97742', bg: '#FDE8D8', hair: '#4A352C', outfit: '#3D312A', img: 'img/chars/mina.webp', initial: 'М', away: '☕ Мина зашла за айс-латте • скоро напишет' },
+    { id: 'yuna', name: 'Юна',  role: 'Макнэ • LUNA4', color: '#52A368', bg: '#E3F3E8', hair: '#2B211E', outfit: '#52A368', img: 'img/chars/yuna.webp', initial: 'Ю', away: '💃 Юна в танцевальном зале • скоро напишет' },
+    { id: 'kai',  name: 'Кай',  role: 'Продюсер • LUNA4', color: '#5B7C99', bg: '#E3EDF5', hair: '#3B2F2F', outfit: '#5B7C99', img: 'img/chars/kai.webp', initial: 'К', away: '🎧 Кай сводит новый бит • скоро напишет' },
+    { id: 'sora', name: 'Сора', role: 'Вокал • LUNA4', color: '#B56576', bg: '#F7E4E8', hair: '#5C3A42', outfit: '#B56576', img: 'img/chars/sora.webp', initial: 'С', away: '🎙️ Сора сейчас на распевке • скоро напишет' }
   ];
 
-  /* Сюжетные сторис: открываются по мере прохождения уроков (unlockLesson) */
+  /* Сюжетные сторис: открываются по мере прохождения уроков */
   const FALLBACK_STORIES = [
     { id: 'st-mina-1', charId: 'mina', unlockLesson: 0, tag: 'Сонсу-дон • Утро', bg: 'linear-gradient(160deg,#4A352C,#261B16)', title: 'Добро пожаловать в LUNA4!', text: 'Привет! В Корее при встрече с друзьями говорят короткое 안녕, а в конце вежливых фраз почти всегда звучит 요.', phraseKr: '안녕! 화이팅!', phraseTr: '[ан-нён! файтин!]', phraseRu: 'Привет! Вперёд!', file: 'audio/annyeong.mp3' },
     { id: 'st-yuna-1', charId: 'yuna', unlockLesson: 0, tag: 'Хондэ • Кофейня', bg: 'linear-gradient(160deg,#35523D,#1D2E22)', title: 'Айс-американо даже зимой', text: 'В Сеуле шутят «얼죽아» — «замёрзну, но буду пить холодный американо». Кофе здесь главный спутник репетиций!', phraseKr: '커피 최고!', phraseTr: '[кхо-пхи чхве-го!]', phraseRu: 'Кофе — супер!', file: 'audio/keopi.mp3' },
@@ -17,7 +17,7 @@
     { id: 'st-mina-2', charId: 'mina', unlockLesson: 4, tag: 'Репетиционный зал', bg: 'linear-gradient(160deg,#5E3A24,#2B1A10)', title: 'Секрет беглого чтения', text: 'Ты уже прошёл половину первого блока! Скоро разберём патчим — и ты сможешь читать названия всех K-pop песен.', phraseKr: '노래 최고!', phraseTr: '[но-рэ чхве-го!]', phraseRu: 'Песня — супер!', file: 'audio/norae.mp3' }
   ];
 
-  /* Посты в ленте: новости проекта видны всем, сюжетные открываются по урокам */
+  /* Посты в ленте */
   const SOCIAL_POSTS = [
     {
       id: 'post-news-1', charId: 'mina', unlockLesson: 0, isNews: true,
@@ -49,7 +49,7 @@
     }
   ];
 
-  /* Личка Bubble: диалоги с эффектом «печатает...» */
+  /* Личка Bubble */
   const CHAT_SCRIPTS = {
     mina: {
       unlockLesson: 0,
@@ -104,7 +104,7 @@
   }
   window.getStudioLevel = getStudioLevel;
 
-  /* ====== 2. ПОСЛОЙНЫЙ РЕДАКТОР АВАТАРА (ДУОЛИНГО-ФОРМАТ, ГОТОВ ПОД СЛОИ 500x500) ====== */
+  /* ====== 2. ПОСЛОЙНЫЙ РЕДАКТОР АВАТАРА (КРУПНЫЙ ПОДИУМ КАК В DUOLINGO, ГОТОВ ПОД СЛОИ 500x500) ====== */
   const AVATAR_OPTS = {
     skin: [
       { id: 'porcelain', label: 'Фарфор', color: '#FDE8D7', neck: '#F3D2BA', price: 0 },
@@ -161,46 +161,57 @@
     };
   }
 
-  /* Рендер аватара: круглый (для Лиги/Профиля) или полноразмерный подиумный (для Редактора) */
-  function renderAvatarSvg(av, size = 56, isSquare = false) {
+  /* Рендер аватара: круглый (Лига/Профиль) или крупный подиумный (Редактор, зум прямо как в Duolingo) */
+  function renderAvatarSvg(av, size = 56, isStage = false) {
     const a = normalizeAvatar(av);
     const skin = AVATAR_OPTS.skin.find(x => x.id === a.skin) || AVATAR_OPTS.skin[0];
     const hair = AVATAR_OPTS.hair.find(x => x.id === a.hair) || AVATAR_OPTS.hair[0];
     const bg   = AVATAR_OPTS.bg.find(x => x.id === a.bg) || AVATAR_OPTS.bg[0];
     const out  = AVATAR_OPTS.outfit.find(x => x.id === a.outfit) || AVATAR_OPTS.outfit[0];
 
-    let backHair = `<path d="M12 49 C12 11 52 11 52 49 L48 58 L16 58 Z" fill="${hair.color}"/>`;
-    if (a.hair === 'buns') backHair = `<circle cx="16" cy="21" r="9.5" fill="${hair.color}"/><circle cx="48" cy="21" r="9.5" fill="${hair.color}"/><path d="M15 33 C15 13 49 13 49 33 Z" fill="${hair.color}"/>`;
-    else if (a.hair === 'bob') backHair = `<path d="M13 40 C13 12 51 12 51 40 L48 46 L16 46 Z" fill="${hair.color}"/>`;
-    else if (a.hair === 'short') backHair = `<path d="M15 33 C15 12 49 12 49 33 Z" fill="${hair.color}"/>`;
+    /* Задний слой волос (закрывает всю макушку, без проплешин) */
+    let backHair = `<path d="M12 52 C11 10 53 10 52 52 L48 61 L16 61 Z" fill="${hair.color}"/>`;
+    if (a.hair === 'buns') {
+      backHair = `<circle cx="15.5" cy="19" r="9.5" fill="${hair.color}"/><circle cx="48.5" cy="19" r="9.5" fill="${hair.color}"/><path d="M14 34 C14 10 50 10 50 34 Z" fill="${hair.color}"/>`;
+    } else if (a.hair === 'bob') {
+      backHair = `<path d="M13 42 C12 10 52 10 51 42 L48 48 L16 48 Z" fill="${hair.color}"/>`;
+    } else if (a.hair === 'short') {
+      backHair = `<path d="M15 35 C14 11 50 11 49 35 L47 38 L17 38 Z" fill="${hair.color}"/>`;
+    }
 
-    let eyesSvg = `<circle cx="26.5" cy="33" r="2" fill="#3D312A"/><circle cx="37.5" cy="33" r="2" fill="#3D312A"/>`;
-    if (a.eyes === 'happy') eyesSvg = `<path d="M24 33 Q26.5 30 29 33" fill="none" stroke="#3D312A" stroke-width="2" stroke-linecap="round"/><path d="M35 33 Q37.5 30 40 33" fill="none" stroke="#3D312A" stroke-width="2" stroke-linecap="round"/>`;
-    else if (a.eyes === 'wink') eyesSvg = `<circle cx="26.5" cy="33" r="2" fill="#3D312A"/><path d="M35 33 Q37.5 30.5 40 33" fill="none" stroke="#3D312A" stroke-width="2" stroke-linecap="round"/>`;
-    else if (a.eyes === 'sparkle') eyesSvg = `<circle cx="26.5" cy="33" r="2.4" fill="#3D312A"/><circle cx="25.8" cy="32.2" r="0.8" fill="#FFF"/><circle cx="37.5" cy="33" r="2.4" fill="#3D312A"/><circle cx="36.8" cy="32.2" r="0.8" fill="#FFF"/>`;
+    /* Передняя чёлка поверх лба */
+    let frontHair = `<path d="M16.5 29 C17 13 47 13 47.5 29 C43 22.5 36 22 32 25.5 C28 22 21 22.5 16.5 29 Z" fill="${hair.color}"/>`;
+    if (a.hair === 'short') {
+      frontHair = `<path d="M16.5 29 C16 12 48 12 47.5 29 C44 23 39 20.5 34 24 C30 20 22 22 16.5 29 Z" fill="${hair.color}"/>`;
+    }
+
+    let eyesSvg = `<circle cx="26.5" cy="33.5" r="2.1" fill="#3D312A"/><circle cx="37.5" cy="33.5" r="2.1" fill="#3D312A"/>`;
+    if (a.eyes === 'happy') eyesSvg = `<path d="M24 33.5 Q26.5 30.2 29 33.5" fill="none" stroke="#3D312A" stroke-width="2" stroke-linecap="round"/><path d="M35 33.5 Q37.5 30.2 40 33.5" fill="none" stroke="#3D312A" stroke-width="2" stroke-linecap="round"/>`;
+    else if (a.eyes === 'wink') eyesSvg = `<circle cx="26.5" cy="33.5" r="2.1" fill="#3D312A"/><path d="M35 33.5 Q37.5 30.8 40 33.5" fill="none" stroke="#3D312A" stroke-width="2" stroke-linecap="round"/>`;
+    else if (a.eyes === 'sparkle') eyesSvg = `<circle cx="26.5" cy="33.5" r="2.5" fill="#3D312A"/><circle cx="25.7" cy="32.6" r="0.85" fill="#FFF"/><circle cx="37.5" cy="33.5" r="2.5" fill="#3D312A"/><circle cx="36.7" cy="32.6" r="0.85" fill="#FFF"/>`;
 
     let accSvg = '';
-    if (a.acc === 'glasses') accSvg = `<rect x="19.5" y="29" width="10.5" height="7.5" rx="3" fill="rgba(255,255,255,0.22)" stroke="#3D312A" stroke-width="1.8"/><rect x="34" y="29" width="10.5" height="7.5" rx="3" fill="rgba(255,255,255,0.22)" stroke="#3D312A" stroke-width="1.8"/><line x1="30" y1="32.5" x2="34" y2="32.5" stroke="#3D312A" stroke-width="1.8"/>`;
-    else if (a.acc === 'clip') accSvg = `<rect x="38.5" y="20" width="8.5" height="3.2" rx="1.6" fill="#D49A3A" transform="rotate(15 42 21)"/>`;
-    else if (a.acc === 'headset') accSvg = `<path d="M17 31 A15 15 0 0 1 47 31" fill="none" stroke="#3D312A" stroke-width="2.4"/><rect x="14.5" y="29" width="4" height="8" rx="2" fill="#D97742"/><path d="M16.5 37 Q20 42 28 40.5" fill="none" stroke="#3D312A" stroke-width="1.6" stroke-linecap="round"/><circle cx="28.5" cy="40.5" r="1.6" fill="#3D312A"/>`;
-    else if (a.acc === 'scarf') accSvg = `<path d="M18 47 Q32 53 46 47 L47 54 Q32 59 17 54 Z" fill="#D97742"/><rect x="36" y="51" width="6.5" height="12" rx="2.5" fill="#C46230"/>`;
+    if (a.acc === 'glasses') accSvg = `<rect x="19.5" y="29.5" width="10.5" height="7.5" rx="3" fill="rgba(255,255,255,0.22)" stroke="#3D312A" stroke-width="1.8"/><rect x="34" y="29.5" width="10.5" height="7.5" rx="3" fill="rgba(255,255,255,0.22)" stroke="#3D312A" stroke-width="1.8"/><line x1="30" y1="33" x2="34" y2="33" stroke="#3D312A" stroke-width="1.8"/>`;
+    else if (a.acc === 'clip') accSvg = `<rect x="38.5" y="20.5" width="8.5" height="3.2" rx="1.6" fill="#D49A3A" transform="rotate(15 42 22)"/>`;
+    else if (a.acc === 'headset') accSvg = `<path d="M16.5 32 A15.5 15.5 0 0 1 47.5 32" fill="none" stroke="#3D312A" stroke-width="2.4"/><rect x="14" y="29.5" width="4.2" height="8" rx="2" fill="#D97742"/><path d="M16.5 37.5 Q20 42.5 28 41" fill="none" stroke="#3D312A" stroke-width="1.6" stroke-linecap="round"/><circle cx="28.5" cy="41" r="1.6" fill="#3D312A"/>`;
+    else if (a.acc === 'scarf') accSvg = `<path d="M18 47.5 Q32 53.5 46 47.5 L47 54.5 Q32 59.5 17 54.5 Z" fill="#D97742"/><rect x="36" y="51.5" width="6.5" height="12" rx="2.5" fill="#C46230"/>`;
 
-    const style = isSquare
-      ? `width:${size}px;height:${size}px;display:block`
-      : `border-radius:50%;flex-shrink:0;border:2px solid var(--border);background:${bg.color};display:block`;
+    const viewBox = isStage ? '6 8 52 56' : '0 0 64 64';
+    const style = isStage
+      ? 'height:96%;width:auto;max-width:100%;display:block;object-fit:contain'
+      : `width:${size}px;height:${size}px;border-radius:50%;flex-shrink:0;border:2px solid var(--border);background:${bg.color};display:block`;
 
-    return `<svg width="${size}" height="${size}" viewBox="0 0 64 64" style="${style}">
-      ${isSquare ? '' : ''}
+    return `<svg ${isStage ? '' : `width="${size}" height="${size}"`} viewBox="${viewBox}" style="${style}">
       ${backHair}
-      <path d="M11 64 C11 48 53 48 53 64 Z" fill="${out.color}"/>
+      <path d="M10 64 C10 48 54 48 54 64 Z" fill="${out.color}"/>
       <path d="M25 64 L32 52 L39 64 Z" fill="rgba(255,255,255,0.22)"/>
-      <rect x="27.5" y="42" width="9" height="10" rx="3.5" fill="${skin.neck}"/>
-      <circle cx="32" cy="32" r="14.5" fill="${skin.color}"/>
-      <path d="M17.5 28 C20 17 44 17 46.5 28 C42 22.5 22 22.5 17.5 28 Z" fill="${hair.color}"/>
+      <rect x="27.5" y="42.5" width="9" height="10" rx="3.5" fill="${skin.neck}"/>
+      <circle cx="32" cy="32.5" r="14.5" fill="${skin.color}"/>
+      ${frontHair}
       ${eyesSvg}
-      <circle cx="22.5" cy="36.5" r="2.3" fill="#F4A59C" opacity="0.5"/>
-      <circle cx="41.5" cy="36.5" r="2.3" fill="#F4A59C" opacity="0.5"/>
-      <path d="M28.8 38.5 Q32 41.3 35.2 38.5" fill="none" stroke="#3D312A" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="22.5" cy="37" r="2.3" fill="#F4A59C" opacity="0.5"/>
+      <circle cx="41.5" cy="37" r="2.3" fill="#F4A59C" opacity="0.5"/>
+      <path d="M28.8 39 Q32 41.8 35.2 39" fill="none" stroke="#3D312A" stroke-width="1.8" stroke-linecap="round"/>
       ${accSvg}
     </svg>`;
   }
@@ -218,21 +229,22 @@
   const XP_BOOST_PRICE = 120, XP_BOOST_MS = 24 * 60 * 60 * 1000;
   const MONTHLY_GOAL = 50;
   const MONTHS = [
-    { m: 0, name: 'Янв', full: 'Январский кубок', theme: 'Зимний Сеул', icon: '❄️', col: '#5B7C99' },
-    { m: 1, name: 'Фев', full: 'Февральский кубок', theme: 'Неон Хондэ', icon: '💜', col: '#8E6BA8' },
-    { m: 2, name: 'Мар', full: 'Мартовский кубок', theme: 'Цветущая сакура', icon: '🌸', col: '#D97B93' },
-    { m: 3, name: 'Апр', full: 'Апрельский кубок', theme: 'Весенний дебют', icon: '🎧', col: '#52A368' },
-    { m: 4, name: 'Май', full: 'Майский кубок', theme: 'Фестиваль сцены', icon: '⚡', col: '#D49A3A' },
-    { m: 5, name: 'Июн', full: 'Июньский кубок', theme: 'Летний камбэк', icon: '🌟', col: '#D97742' },
-    { m: 6, name: 'Июл', full: 'Июльский кубок', theme: 'Бриз Пусана', icon: '🌊', col: '#4A89A8' },
-    { m: 7, name: 'Авг', full: 'Августовский кубок', theme: 'Жаркий тур', icon: '🔥', col: '#D9534F' },
-    { m: 8, name: 'Сен', full: 'Сентябрьский кубок', theme: 'Акустика крыш', icon: '🎙️', col: '#7F6A93' },
-    { m: 9, name: 'Окт', full: 'Октябрьский кубок', theme: 'Клёны Намсана', icon: '🍁', col: '#C8643B' },
-    { m: 10, name: 'Ноя', full: 'Ноябрьский кубок', theme: 'Осенний Сеул', icon: '💿', col: '#D97742' },
-    { m: 11, name: 'Дек', full: 'Декабрьский кубок', theme: 'Зимний финал', icon: '👑', col: '#D49A3A' }
+    { m: 0, name: 'Янв', full: 'Январский кубок', theme: 'Зимний Сеул', icon: '❄️' },
+    { m: 1, name: 'Фев', full: 'Февральский кубок', theme: 'Неон Хондэ', icon: '💜' },
+    { m: 2, name: 'Мар', full: 'Мартовский кубок', theme: 'Цветущая сакура', icon: '🌸' },
+    { m: 3, name: 'Апр', full: 'Апрельский кубок', theme: 'Весенний дебют', icon: '🎧' },
+    { m: 4, name: 'Май', full: 'Майский кубок', theme: 'Фестиваль сцены', icon: '⚡' },
+    { m: 5, name: 'Июн', full: 'Июньский кубок', theme: 'Летний камбэк', icon: '🌟' },
+    { m: 6, name: 'Июл', full: 'Июльский кубок', theme: 'Бриз Пусана', icon: '🌊' },
+    { m: 7, name: 'Авг', full: 'Августовский кубок', theme: 'Жаркий тур', icon: '🔥' },
+    { m: 8, name: 'Сен', full: 'Сентябрьский кубок', theme: 'Акустика крыш', icon: '🎙️' },
+    { m: 9, name: 'Окт', full: 'Октябрьский кубок', theme: 'Клёны Намсана', icon: '🍁' },
+    { m: 10, name: 'Ноя', full: 'Ноябрьский кубок', theme: 'Осенний Сеул', icon: '💿' },
+    { m: 11, name: 'Дек', full: 'Декабрьский кубок', theme: 'Зимний финал', icon: '👑' }
   ];
 
-  let socialSubTab = 'feed'; // 'feed' | 'chat'
+  let socialSubTab = 'feed';   // 'feed' | 'chat'
+  let profileSubTab = 'quests'; // 'quests' | 'achievements'
   let activeChatHeroId = null;
   let typingHeroId = null;
   let lessonComboRun = 0, lessonMaxCombo = 0, comboTrackedLessonId = null;
@@ -250,11 +262,10 @@
     }
     .app-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
 
-    /* Индикаторы на вкладках Соцсети */
     .soc-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); display: inline-block; }
     .soc-cnt { font-size: 10px; font-weight: 900; background: var(--accent); color: #FFF; padding: 1px 6px; border-radius: 99px; }
 
-    /* Сторис кружочки + Полноэкранный просмотр */
+    /* Сторис кружочки + Полноэкранный Instagram-просмотр */
     .stories-strip { display: flex; gap: 14px; overflow-x: auto; padding: 4px 2px 14px; scrollbar-width: none; }
     .stories-strip::-webkit-scrollbar { display: none; }
     .story-item { display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer; flex-shrink: 0; width: 68px; }
@@ -263,20 +274,18 @@
     .story-item:active .story-ring { transform: scale(0.92); }
     .story-name { font-size: 11px; font-weight: 800; color: var(--text); }
 
-    .st-full { width: 100%; height: 100%; display: flex; flex-direction: column; color: #FFFFFF; padding: 14px 16px 24px; position: relative; overflow: hidden; }
-    .st-bars { display: flex; gap: 5px; margin-bottom: 12px; z-index: 5; }
+    .st-full { width: 100%; height: 100%; display: flex; flex-direction: column; color: #FFFFFF; padding: 14px 16px 24px; position: relative; overflow: hidden; cursor: pointer; }
+    .st-bars { display: flex; gap: 5px; margin-bottom: 12px; z-index: 5; pointer-events: none; }
     .st-bar { flex: 1; height: 3px; border-radius: 3px; background: rgba(255,255,255,0.28); overflow: hidden; }
     .st-bar-in { height: 100%; background: #FFFFFF; width: 0%; transition: width 0.2s; }
     .st-bar.done .st-bar-in, .st-bar.active .st-bar-in { width: 100%; }
-    .st-head { display: flex; align-items: center; gap: 10px; z-index: 5; }
+    .st-head { display: flex; align-items: center; gap: 10px; z-index: 6; }
     .st-body { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 14px; z-index: 5; padding: 10px 0; }
     .st-card { background: rgba(255,255,255,0.12); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.2); border-radius: 22px; padding: 18px; }
-    .st-phrase { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: rgba(250,246,241,0.96); color: var(--text); border-radius: 16px; padding: 12px 14px; cursor: pointer; }
-    .st-reacts { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: rgba(0,0,0,0.28); border: 1px solid rgba(255,255,255,0.18); border-radius: 18px; padding: 10px 14px; z-index: 5; }
+    .st-phrase { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: rgba(250,246,241,0.96); color: var(--text); border-radius: 16px; padding: 12px 14px; cursor: pointer; z-index: 6; }
+    .st-reacts { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: rgba(0,0,0,0.28); border: 1px solid rgba(255,255,255,0.18); border-radius: 18px; padding: 10px 14px; z-index: 6; }
     .st-emoji-btn { font-size: 24px; background: rgba(255,255,255,0.14); border: none; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; transition: transform 0.14s; }
     .st-emoji-btn:active { transform: scale(1.2); }
-    .st-tap-l, .st-tap-r { position: absolute; top: 70px; bottom: 95px; width: 32%; z-index: 4; }
-    .st-tap-l { left: 0; } .st-tap-r { right: 0; }
     .float-emoji { position: fixed; font-size: 28px; pointer-events: none; z-index: 9999; animation: floatUp 1.1s ease-out forwards; }
     @keyframes floatUp { 0% { opacity: 1; transform: translateY(0) scale(0.8); } 100% { opacity: 0; transform: translateY(-160px) scale(1.3); } }
 
@@ -294,7 +303,7 @@
     .post-act-btn { border: 1px solid var(--border); background: var(--surface-2); color: var(--text); border-radius: 10px; padding: 6px 12px; font-size: 12px; font-weight: 800; cursor: pointer; }
     .post-act-btn.liked { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 
-    /* Личка Bubble (полноэкранная, прибитые ответы) */
+    /* Личка Bubble */
     .chat-row { display: flex; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 12px; margin-bottom: 9px; cursor: pointer; }
     .chat-full { display: flex; flex-direction: column; min-height: calc(100vh - 36px); }
     .chat-top { display: flex; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
@@ -310,12 +319,16 @@
     .chat-dock { border-top: 1px solid var(--border); padding-top: 12px; margin-top: auto; }
     .chat-reply-btn { display: block; width: 100%; text-align: left; background: #FFF7F0; border: 1.5px solid rgba(217,119,66,0.35); border-radius: 14px; padding: 11px 14px; margin-bottom: 8px; cursor: pointer; transition: transform 0.12s; }
     .chat-reply-btn:active { transform: scale(0.98); }
+    .chat-away-bar { display: flex; align-items: center; gap: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 9px 10px 9px 14px; }
+    .chat-away-txt { flex: 1; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+    .chat-heart-btn { width: 36px; height: 36px; border-radius: 50%; border: none; background: var(--accent-soft); color: var(--accent); font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: transform 0.12s; }
+    .chat-heart-btn:active { transform: scale(1.18); }
 
-    /* Полноэкранный Редактор образа (Duolingo-формат) */
+    /* Полноэкранный Редактор образа (крупный подиум как в Duolingo) */
     .ed-wrap { width: 100%; height: 100%; display: flex; flex-direction: column; background: var(--bg); }
-    .ed-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: var(--surface); border-bottom: 1px solid var(--border); }
-    .ed-stage { flex: 0 0 42%; display: flex; align-items: flex-end; justify-content: center; position: relative; overflow: hidden; transition: background 0.25s; }
-    .ed-rand { position: absolute; right: 14px; bottom: 14px; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.9); border: 1px solid var(--border); font-size: 18px; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    .ed-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: var(--surface); border-bottom: 1px solid var(--border); z-index: 2; }
+    .ed-stage { flex: 0 0 46%; display: flex; align-items: flex-end; justify-content: center; position: relative; overflow: hidden; transition: background 0.25s; }
+    .ed-rand { position: absolute; right: 14px; bottom: 14px; width: 42px; height: 42px; border-radius: 50%; background: rgba(255,255,255,0.92); border: 1px solid var(--border); font-size: 19px; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
     .ed-panel { flex: 1; display: flex; flex-direction: column; background: var(--surface); border-top: 1px solid var(--border); overflow: hidden; }
     .ed-tabs { display: flex; border-bottom: 1px solid var(--border); }
     .ed-tab { flex: 1; border: none; background: transparent; padding: 12px 8px; font-size: 12px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); cursor: pointer; border-bottom: 2.5px solid transparent; }
@@ -326,17 +339,17 @@
     .ed-grid-wrap { flex: 1; overflow-y: auto; padding: 14px 16px 24px; }
     .ed-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .ed-grid.swatches { grid-template-columns: repeat(5, 1fr); }
-    .ed-item { border: 2px solid var(--border); background: var(--bg); border-radius: 14px; padding: 10px 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; cursor: pointer; position: relative; min-height: 76px; transition: transform 0.12s, border-color 0.18s; }
+    .ed-item { border: 2px solid var(--border); background: var(--bg); border-radius: 14px; padding: 10px 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; cursor: pointer; position: relative; min-height: 78px; transition: transform 0.12s, border-color 0.18s; }
     .ed-item:active { transform: scale(0.95); }
     .ed-item.active { border-color: var(--accent); background: var(--accent-soft); }
     .ed-swatch { height: 48px; min-height: 48px; border-radius: 12px; border: 2.5px solid var(--border); cursor: pointer; position: relative; }
     .ed-swatch.active { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
     .ed-price { font-size: 10px; font-weight: 900; color: var(--accent); background: var(--surface); padding: 2px 6px; border-radius: 6px; border: 1px solid var(--border); }
 
-    /* Чистая Лига */
+    /* Чистая Лига (с круглыми аватарами, как в Duolingo) */
     .lg-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
     .lg-title { font-size: 22px; font-weight: 900; color: var(--text); line-height: 1.15; }
-    .lg-timer { font-size: 12px; font-weight: 800; color: var(--muted); margin-top: 2px; }
+    .lg-timer { font-size: 12px; font-weight: 800; color: var(--muted); margin-top: 3px; }
     .lg-info-btn { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--muted); font-size: 15px; font-weight: 900; cursor: pointer; }
     .lg-carousel { display: flex; gap: 12px; overflow-x: auto; padding: 6px 2px 14px; scroll-snap-type: x mandatory; scrollbar-width: none; }
     .lg-carousel::-webkit-scrollbar { display: none; }
@@ -348,20 +361,19 @@
     .lg-node.cur .lg-nm { color: var(--text); }
 
     .wr-row { display: flex; align-items: center; gap: 12px; padding: 10px 8px; border-bottom: 1px solid var(--border); }
-    .wr-row.me { background: var(--accent-soft); border-radius: 14px; border-bottom-color: transparent; padding: 10px 12px; margin: 4px -4px; }
+    .wr-row.me { background: var(--accent-soft); border-radius: 16px; border-bottom-color: transparent; padding: 10px 12px; margin: 4px -4px; }
     .wr-pos { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 900; color: var(--muted); flex-shrink: 0; }
     .wr-pos.p1 { background: #FDE68A; color: #92400E; }
     .wr-pos.p2 { background: #E5E7EB; color: #374151; }
     .wr-pos.p3 { background: #FED7AA; color: #9A3412; }
-    .wr-ava { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900; color: #FFFFFF; flex-shrink: 0; }
-    .wr-name { flex: 1; min-width: 0; font-size: 14px; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .wr-score { font-size: 13px; font-weight: 900; color: var(--accent); white-space: nowrap; }
+    .wr-name { flex: 1; min-width: 0; font-size: 14.5px; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .wr-score { font-size: 13.5px; font-weight: 900; color: var(--accent); white-space: nowrap; }
     .zone-line { height: 2px; border-radius: 2px; margin: 4px 0; }
     .zone-line.up { background: var(--success); }
     .zone-line.down { background: var(--danger); }
 
-    /* Профиль, Кубок месяца и Полка трофеев */
-    .prof-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 16px; margin-bottom: 16px; box-shadow: var(--shadow); }
+    /* Профиль, Квесты и Вкладка «Ачивки» */
+    .prof-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 16px; margin-bottom: 14px; box-shadow: var(--shadow); }
     .prof-top { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
     .prof-name { font-size: 18px; font-weight: 900; color: var(--text); }
     .prof-lvl { font-size: 12px; font-weight: 800; color: var(--accent); margin-top: 2px; }
@@ -375,7 +387,12 @@
 
     .trophy-hero { background: linear-gradient(135deg, #FFFBF5, #F8EDE0); border: 1.5px solid rgba(212,154,58,0.45); border-radius: 20px; padding: 16px; margin-bottom: 12px; box-shadow: var(--shadow); }
     .th-top { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
-    .th-cup { width: 58px; height: 58px; border-radius: 16px; background: var(--surface); border: 1.5px solid rgba(212,154,58,0.4); display: flex; align-items: center; justify-content: center; font-size: 30px; flex-shrink: 0; box-shadow: 0 4px 12px rgba(212,154,58,0.16); }
+    .th-cup { width: 56px; height: 56px; border-radius: 16px; background: var(--surface); border: 1.5px solid rgba(212,154,58,0.4); display: flex; align-items: center; justify-content: center; font-size: 28px; flex-shrink: 0; }
+
+    .ach-card { display: flex; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 12px 14px; margin-bottom: 9px; }
+    .ach-card.got { border-color: var(--gold); background: #FFFBF4; }
+    .ach-ico { width: 46px; height: 46px; border-radius: 14px; background: var(--surface-2); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+    .ach-card.got .ach-ico { background: var(--gold-soft); }
     .shelf-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
     .shelf-slot { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 10px 4px; text-align: center; opacity: 0.42; }
     .shelf-slot.cur { opacity: 0.95; border-style: dashed; border-color: var(--accent); }
@@ -458,7 +475,7 @@
     save(false);
   }
 
-  /* ====== 5. ПОРТРЕТЫ ГЕРОЕВ, ОНБОРДИНГ И ПОЛНОЭКРАННЫЙ РЕДАКТОР ОБРАЗА ====== */
+  /* ====== 5. ПОРТРЕТЫ ГЕРОЕВ, ОНБОРДИНГ И КРУПНЫЙ РЕДАКТОР ОБРАЗА ====== */
   function heroFallbackSvg(h) {
     const hairShape = h.id === 'yuna'
       ? `<circle cx="17" cy="21" r="8.5" fill="${h.hair}"/><circle cx="47" cy="21" r="8.5" fill="${h.hair}"/><path d="M16 32 C16 14 48 14 48 32 Z" fill="${h.hair}"/>`
@@ -470,7 +487,7 @@
       <path d="M14 64 C14 49 50 49 50 64 Z" fill="${h.outfit}"/>
       <rect x="28" y="42" width="8" height="9" rx="3" fill="#F6D5BE"/>
       <circle cx="32" cy="32" r="14" fill="#FDE4D2"/>
-      <path d="M18 28 C21 18 43 18 46 28 C42 23 22 23 18 28 Z" fill="${h.hair}"/>
+      <path d="M17.5 28 C20 15 44 15 46.5 28 C42 22.5 22 22.5 17.5 28 Z" fill="${h.hair}"/>
       <circle cx="26.5" cy="33" r="1.9" fill="#3D312A"/><circle cx="37.5" cy="33" r="1.9" fill="#3D312A"/>
       <circle cx="23" cy="36.5" r="2.1" fill="#F4A59C" opacity="0.5"/><circle cx="41" cy="36.5" r="2.1" fill="#F4A59C" opacity="0.5"/>
       <path d="M29 38.5 Q32 41 35 38.5" fill="none" stroke="#3D312A" stroke-width="1.8" stroke-linecap="round"/>
@@ -529,7 +546,7 @@
     renderStep1();
   }
 
-  /* Большой полноэкранный редактор аватара (Duolingo-формат) с примеркой */
+  /* Большой полноэкранный редактор аватара (Duolingo-формат: крупный зум во весь подиум) */
   window.openAvatarModal = function () {
     initStudioState();
     const modal = document.getElementById('pack-modal');
@@ -539,8 +556,8 @@
     modal.classList.add('open', 'full');
 
     let draft = normalizeAvatar(st.avatar);
-    let mainTab = 'look'; // 'look' (Внешность) | 'suits' (Костюмы)
-    let subCat = 'skin';  // skin | eyes | hair | bg | outfit | acc
+    let mainTab = 'look';
+    let subCat = 'skin';
 
     const isOwned = (opt) => opt.price === 0 || st.ownedItems.includes(opt.id);
     const getUnpaidList = () => {
@@ -571,7 +588,7 @@
         }
         const previewAv = { ...draft, [subCat]: o.id };
         return `<div class="ed-item ${active ? 'active' : ''}" data-pick="${o.id}">
-          ${renderAvatarSvg(previewAv, 46)}
+          ${renderAvatarSvg(previewAv, 48)}
           <div style="font-size:11px;font-weight:800;color:var(--text)">${o.label}</div>
           ${own ? '' : `<span class="ed-price">${o.price} 🎵</span>`}
         </div>`;
@@ -585,7 +602,7 @@
             <button class="btn" id="ed-done" style="padding:8px 14px;font-size:12px">${totalCost > 0 ? `Купить • ${totalCost} 🎵` : 'Готово'}</button>
           </div>
           <div class="ed-stage" style="background:${bgObj.color}">
-            ${renderAvatarSvg(draft, 210, true)}
+            ${renderAvatarSvg(draft, 320, true)}
             <button class="ed-rand" id="ed-rand" title="Случайный образ">🎲</button>
           </div>
           <div class="ed-panel">
@@ -634,7 +651,7 @@
     drawEditor();
   };
 
-  /* ====== 6. СОЦСЕТЬ LUNA4 (ИНСТА-СТОРИС + POLAROID-ЛЕНТА + ЖИВАЯ ЛИЧКА BUBBLE) ====== */
+  /* ====== 6. СОЦСЕТЬ LUNA4 (INSTAGRAM-СТОРИС + POLAROID-ЛЕНТА + ЖИВАЯ ЛИЧКА BUBBLE) ====== */
   function getUnlockedStories() {
     const doneCount = st.done.length;
     const lvl = getStudioLevel(st.xp).lvl;
@@ -650,13 +667,18 @@
     return SOCIAL_POSTS.filter(p => p.isNews || (p.unlockLesson || 0) <= doneCount);
   }
 
+  /* Исправлен баг с `0`: проверяем строго `== null`, чтобы выбранный ответ #0 считался прочитанным! */
+  function countUnreadChats() {
+    return st.friends.filter(fid => CHAT_SCRIPTS[fid] && st.chatReplies[fid] == null).length;
+  }
+
   function updateSocialBadge() {
     const badge = document.getElementById('social-badge');
     if (!badge) return;
     const doneCount = st.done.length;
     const unreadStories = getUnlockedStories().filter(e => !st.readEpisodes.includes(e.id)).length;
     const pendingReqs = HEROES.filter(h => !st.friends.includes(h.id) && ((CHAT_SCRIPTS[h.id]?.unlockLesson || 0) <= doneCount)).length;
-    const unreadChats = st.friends.filter(fid => CHAT_SCRIPTS[fid] && !st.chatReplies[fid]).length;
+    const unreadChats = countUnreadChats();
     const total = unreadStories + pendingReqs + unreadChats;
     badge.style.display = total > 0 ? 'flex' : 'none';
     badge.textContent = total > 9 ? '9+' : String(total);
@@ -674,30 +696,49 @@
     }
   }
 
-  function openStoryFullscreen(heroId) {
-    const h = HEROES.find(x => x.id === heroId);
-    if (!h) return;
-    const eps = getUnlockedStories().filter(e => e.charId === heroId);
-    const modal = document.getElementById('pack-modal');
-    if (!modal) return;
-    if (!eps.length) {
-      showToast(`Новые сторис от ${h.name} откроются после следующих уроков!`);
+  /* Сторис 1-в-1 как в Instagram: тап по правой части — вперёд (и к следующему герою), тап слева — назад */
+  function openStoryFullscreen(startHeroId) {
+    const allStories = getUnlockedStories();
+    const heroGroups = HEROES.map(h => ({
+      hero: h,
+      items: allStories.filter(e => e.charId === h.id)
+    })).filter(g => g.items.length > 0);
+
+    let gIdx = heroGroups.findIndex(g => g.hero.id === startHeroId);
+    if (gIdx < 0) {
+      const h = HEROES.find(x => x.id === startHeroId);
+      showToast(`Новые сторис от ${h ? h.name : 'героя'} откроются после следующих уроков!`);
       return;
     }
 
+    const modal = document.getElementById('pack-modal');
+    if (!modal) return;
     if (typeof setFullscreen === 'function') setFullscreen(true);
     modal.classList.remove('sheet');
     modal.classList.add('open', 'full');
 
-    let idx = eps.findIndex(e => !st.readEpisodes.includes(e.id));
-    if (idx < 0) idx = 0;
+    let sIdx = heroGroups[gIdx].items.findIndex(e => !st.readEpisodes.includes(e.id));
+    if (sIdx < 0) sIdx = 0;
+
+    const goNext = () => {
+      if (sIdx < heroGroups[gIdx].items.length - 1) { sIdx++; renderSlide(); }
+      else if (gIdx < heroGroups.length - 1) { gIdx++; sIdx = 0; renderSlide(); }
+      else { closePackModal(); updateSocialBadge(); window.renderSocial(); }
+    };
+    const goPrev = () => {
+      if (sIdx > 0) { sIdx--; renderSlide(); }
+      else if (gIdx > 0) { gIdx--; sIdx = heroGroups[gIdx].items.length - 1; renderSlide(); }
+    };
 
     const renderSlide = () => {
-      const ep = eps[idx];
+      const h = heroGroups[gIdx].hero;
+      const eps = heroGroups[gIdx].items;
+      const ep = eps[sIdx];
       const isRead = st.readEpisodes.includes(ep.id);
+
       modal.innerHTML = `
-        <div class="st-full" style="background:${ep.bg || 'linear-gradient(160deg,#4A352C,#241914)'}">
-          <div class="st-bars">${eps.map((_, i) => `<div class="st-bar ${i < idx ? 'done' : (i === idx ? 'active' : '')}"><div class="st-bar-in"></div></div>`).join('')}</div>
+        <div class="st-full" id="st-screen" style="background:${ep.bg || 'linear-gradient(160deg,#4A352C,#241914)'}">
+          <div class="st-bars">${eps.map((_, i) => `<div class="st-bar ${i < sIdx ? 'done' : (i === sIdx ? 'active' : '')}"><div class="st-bar-in"></div></div>`).join('')}</div>
           <div class="st-head">
             ${heroAvaHtml(h, 40)}
             <div style="flex:1">
@@ -706,8 +747,6 @@
             </div>
             <button class="close-btn" id="st-close" style="background:rgba(255,255,255,0.18);border-color:transparent;color:#FFF">✕</button>
           </div>
-          <div class="st-tap-l" id="st-prev"></div>
-          <div class="st-tap-r" id="st-next"></div>
           <div class="st-body">
             <div class="st-card">
               <h3 style="margin:0 0 8px;font-size:19px;color:#FFF">${escapeHtml(ep.title)}</h3>
@@ -726,13 +765,22 @@
           </div>
         </div>`;
 
-      document.getElementById('st-close').onclick = () => { closePackModal(); updateSocialBadge(); window.renderSocial(); };
-      document.getElementById('st-prev').onclick = () => { if (idx > 0) { idx--; renderSlide(); } };
-      document.getElementById('st-next').onclick = () => { if (idx < eps.length - 1) { idx++; renderSlide(); } else { closePackModal(); updateSocialBadge(); window.renderSocial(); } };
+      const screenEl = document.getElementById('st-screen');
+      screenEl.onclick = (e) => {
+        if (e.target.closest('button, #st-audio, .st-reacts, .st-head')) return;
+        const rect = screenEl.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        haptic('light');
+        if (x < rect.width * 0.35) goPrev();
+        else goNext();
+      };
+
+      document.getElementById('st-close').onclick = (e) => { e.stopPropagation(); closePackModal(); updateSocialBadge(); window.renderSocial(); };
       const au = document.getElementById('st-audio');
-      if (au) au.onclick = () => { haptic('light'); playAudio(ep.file, ep.phraseKr); };
+      if (au) au.onclick = (e) => { e.stopPropagation(); haptic('light'); playAudio(ep.file, ep.phraseKr); };
       modal.querySelectorAll('[data-em]').forEach(btn => {
-        btn.onclick = () => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
           spawnFloatingEmoji(btn.dataset.em);
           haptic('ok');
           if (!st.readEpisodes.includes(ep.id)) {
@@ -743,10 +791,7 @@
           } else {
             sfx('tap');
           }
-          setTimeout(() => {
-            if (idx < eps.length - 1) { idx++; renderSlide(); }
-            else { closePackModal(); updateSocialBadge(); window.renderSocial(); }
-          }, 550);
+          setTimeout(goNext, 450);
         };
       });
     };
@@ -791,7 +836,10 @@
                 <div style="font-size:14.5px;font-weight:900;color:var(--text)">${escapeHtml(r.kr)} <span style="font-size:12px;color:var(--accent);font-weight:700">${escapeHtml(r.tr || '')}</span></div>
                 <div style="font-size:12px;color:var(--muted);margin-top:2px">${escapeHtml(r.ru)}</div>
               </button>`).join('')}
-            ` : `<div style="text-align:center;font-size:12px;color:var(--muted);font-weight:700;padding:8px 0">Новые сообщения придут после прохождения следующих уроков ✨</div>`}
+            ` : `<div class="chat-away-bar">
+                <span class="chat-away-txt">${escapeHtml(h.away)}</span>
+                <button class="chat-heart-btn" id="chat-cheer" aria-label="Отправить сердечко">🤍</button>
+              </div>`}
           </div>
         </div>`;
 
@@ -800,6 +848,9 @@
         if (typeof setFullscreen === 'function') setFullscreen(false);
         window.renderSocial();
       };
+      const cheer = document.getElementById('chat-cheer');
+      if (cheer) cheer.onclick = () => { haptic('light'); sfx('tap'); spawnFloatingEmoji('🤍'); };
+
       screen.querySelectorAll('[data-rep]').forEach(btn => {
         btn.onclick = () => {
           const i = Number(btn.dataset.rep);
@@ -828,7 +879,7 @@
     const stories = getUnlockedStories();
     const pendingReqs = HEROES.filter(h => !st.friends.includes(h.id) && ((CHAT_SCRIPTS[h.id]?.unlockLesson || 0) <= doneCount));
     const hasFeedUnread = stories.some(e => !st.readEpisodes.includes(e.id)) || pendingReqs.length > 0;
-    const unreadChats = st.friends.filter(fid => CHAT_SCRIPTS[fid] && !st.chatReplies[fid]).length;
+    const unreadChats = countUnreadChats();
 
     screen.innerHTML = `
       <div class="mode-switch">
@@ -918,7 +969,7 @@
     }
   };
 
-  /* ====== 7. ЧИСТАЯ ЛИГА (БЕЗ КУБКОВ И ЛИШНИХ ПЛАШЕК) ====== */
+  /* ====== 7. ЧИСТАЯ ЛИГА (С ЖИВЫМИ АВАТАРАМИ И ФИКСОМ СТАРЫХ БОТОВ) ====== */
   function weekStartTs(date) {
     const d = date ? new Date(date) : new Date();
     return new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7)).getTime();
@@ -935,14 +986,29 @@
     return ((x ^ (x >>> 15)) >>> 0) / 4294967296;
   }
   const BOT_NAMES = ['Hana','Minji','Soo','Jiwon','Yeri','Tae','Lumi','Sora','Nabi','Bora','Haneul','Juno','Rina','Kiki','Momo','Doyeon','Seojun','Aerin','Yoon','Nari'];
-  const BOT_COLORS = ['#D97742','#52A368','#5B7C99','#B56576','#D49A3A','#7F6A93'];
+
+  function makeBotAvatar(seed) {
+    const pick = (arr, salt) => arr[Math.floor(hash01(seed + salt) * arr.length) % arr.length].id;
+    return {
+      skin: pick(AVATAR_OPTS.skin, 11),
+      eyes: pick(AVATAR_OPTS.eyes, 23),
+      hair: pick(AVATAR_OPTS.hair, 37),
+      bg: pick(AVATAR_OPTS.bg, 53),
+      outfit: pick(AVATAR_OPTS.outfit, 71),
+      acc: hash01(seed + 89) > 0.55 ? pick(AVATAR_OPTS.acc, 97) : 'none'
+    };
+  }
 
   function buildWeeklyBots(seed) {
     const bots = [];
     for (let i = 0; i < WEEKLY_SIZE - 1; i++) {
       const r1 = hash01(seed + i * 7 + 1), r2 = hash01(seed + i * 13 + 5);
       const name = BOT_NAMES[Math.floor(hash01(seed + i * 31 + 3) * BOT_NAMES.length) % BOT_NAMES.length] + '_' + (10 + (i * 3));
-      bots.push({ id: 'bot-' + i, name, initial: name[0].toUpperCase(), color: BOT_COLORS[i % BOT_COLORS.length], cap: 60 + Math.round(r1 * 980), rate: 0.45 + r2 * 1.5 });
+      bots.push({
+        id: 'bot-' + i, name,
+        avatar: makeBotAvatar(seed + i * 101),
+        cap: 60 + Math.round(r1 * 980), rate: 0.45 + r2 * 1.5
+      });
     }
     return bots;
   }
@@ -952,16 +1018,26 @@
   }
   function ensureWeeklyRoom() {
     const wk = weekKeyOf(Date.now()), w = st.weeklyRoom;
-    if (w && w.week === wk && Array.isArray(w.bots) && w.bots.length === WEEKLY_SIZE - 1) return w;
     const seed = (w && w.seed) || st.weeklyRoomSeed || Math.floor(Math.random() * 2e9);
+    if (w && w.week === wk && Array.isArray(w.bots) && w.bots.length === WEEKLY_SIZE - 1) {
+      /* Миграция старых ботов из кэша (убираем `undefined` и выдаём каждому аватар!) */
+      w.bots.forEach((b, i) => {
+        if (!b.avatar) b.avatar = makeBotAvatar(seed + i * 101);
+      });
+      return w;
+    }
     st.weeklyRoomSeed = seed;
     st.weeklyRoom = { week: wk, seed, bots: buildWeeklyBots(seed) };
     return st.weeklyRoom;
   }
   function weeklyBoard() {
     const ws = weekStartTs(), room = ensureWeeklyRoom();
-    const rows = room.bots.map(b => ({ id: b.id, name: b.name, initial: b.initial, color: b.color, xp: botXp(b, ws) }));
-    rows.push({ id: 'me', me: true, name: st.agencyName || 'Трейни', xp: Math.max(0, Math.round(st.weeklyXp || 0)) });
+    const rows = room.bots.map((b, i) => ({
+      id: b.id, name: b.name,
+      avatar: b.avatar || makeBotAvatar((room.seed || 1) + i * 101),
+      xp: botXp(b, ws)
+    }));
+    rows.push({ id: 'me', me: true, name: st.agencyName || 'Трейни', avatar: st.avatar, xp: Math.max(0, Math.round(st.weeklyXp || 0)) });
     rows.sort((a, b) => (b.xp - a.xp) || (a.me ? -1 : b.me ? 1 : 0));
     rows.forEach((r, i) => { r.pos = i + 1; });
     return rows;
@@ -1012,10 +1088,9 @@
     let listHtml = '';
     rows.forEach(r => {
       const pCls = r.pos <= 3 ? 'p' + r.pos : '';
-      const ava = r.me ? renderAvatarSvg(st.avatar, 40) : `<div class="wr-ava" style="background:${r.color}">${r.initial}</div>`;
       listHtml += `<div class="wr-row ${r.me ? 'me' : ''}">
         <div class="wr-pos ${pCls}">${r.pos}</div>
-        ${ava}
+        ${renderAvatarSvg(r.avatar, 42)}
         <div class="wr-name">${escapeHtml(r.name)}${r.me ? ' (ты)' : ''}</div>
         <div class="wr-score">${r.xp} XP</div>
       </div>`;
@@ -1039,7 +1114,7 @@
     }, 30000);
   };
 
-  /* ====== 8. ПРОФИЛЬ, ДЕЙЛИКИ И ПОЛКА КУБКОВ МЕСЯЦА ====== */
+  /* ====== 8. ПРОФИЛЬ: ПОДВКЛАДКИ «КВЕСТЫ» И «АЧИВКИ» ====== */
   const DAILY_QUESTS = [
     { title: 'Первый шаг', desc: 'Завершить 1 урок', coins: 20, xp: 30, goal: 1, flag: 'p1', val: d => d.lessons },
     { title: 'Чистый бит', desc: 'Комбо 3+ верных ответа подряд', coins: 15, xp: 25, goal: 3, flag: 'p2', val: d => d.combo },
@@ -1064,6 +1139,17 @@
     syncQuestProgress(); save(false);
   };
 
+  function getAchievementsList(learnedW) {
+    return [
+      { id: 'ach-first',   icon: '🌱', title: 'Первый трек',       desc: 'Пройди первый урок курса', cur: Math.min(1, st.done.length), goal: 1 },
+      { id: 'ach-hangul',  icon: '🎓', title: 'Код Хангыля',       desc: 'Заверши все 9 этапов Блока 1', cur: Math.min(9, st.done.length), goal: 9 },
+      { id: 'ach-vocab',   icon: '📖', title: 'Словарный запас',   desc: 'Выучи 30 корейских слов', cur: Math.min(30, learnedW), goal: 30 },
+      { id: 'ach-streak',  icon: '🔥', title: 'Горячий ритм',      desc: 'Держи серию 7 дней подряд', cur: Math.min(7, st.streak.count || 1), goal: 7 },
+      { id: 'ach-luna',    icon: '💬', title: 'Свой в LUNA4',      desc: 'Подружись со всеми 4 участниками', cur: Math.min(4, st.friends.length), goal: 4 },
+      { id: 'ach-league',  icon: '🏆', title: 'Дебют в чартах',    desc: 'Поднимись выше лиги «Трейни»', cur: st.weeklyLeague >= 1 ? 1 : 0, goal: 1 }
+    ];
+  }
+
   window.renderBinder = function () {
     initStudioState();
     syncQuestProgress();
@@ -1084,6 +1170,70 @@
     const moGot = st.monthlyBadges.includes(moKey);
     const moPts = Math.min(st.monthly.pts, MONTHLY_GOAL);
     const daysLeft = new Date(curYr, curMoIdx + 1, 0).getDate() - now.getDate();
+
+    let subHtml = '';
+    if (profileSubTab === 'quests') {
+      subHtml = `
+        <div class="quest-sec" style="margin-top:4px"><span>Ежедневные квесты</span><span>${dCnt}/5</span></div>
+        ${DAILY_QUESTS.map(q => `<div class="q-row ${isQuestDone(q) ? 'done' : ''}">
+          <div><div style="font-size:13px;font-weight:800">${isQuestDone(q) ? '✓ ' : ''}${q.title}</div><div style="font-size:11px;color:var(--muted)">${q.desc} • +${q.coins} 🎵</div></div>
+          <div style="font-size:12px;font-weight:900;color:var(--accent)">${Math.min(q.val(st.daily), q.goal)}/${q.goal}</div>
+        </div>`).join('')}
+        ${dCnt === 5 && !st.daily.claimed ? '<button class="btn gold full" id="claim-daily">Забрать бонус дня (+50 🎵 • +50 XP)</button>' : ''}
+
+        <div class="quest-sec"><span>Недельный челлендж</span><span>${wCnt}/5 дней</span></div>
+        <div class="q-row ${st.weekly.claimed ? 'done' : ''}">
+          <div><div style="font-size:13px;font-weight:800">5 дней с уроками → +40 🎵</div></div>
+          ${wCnt >= 5 && !st.weekly.claimed ? '<button class="btn gold" style="padding:7px 12px;font-size:12px" id="claim-weekly">Забрать</button>' : `<span style="font-size:12px;font-weight:800;color:var(--muted)">${st.weekly.claimed ? '✓' : wCnt + '/5'}</span>`}
+        </div>
+
+        <div class="quest-sec"><span>Кубок месяца</span><span>Осталось ${daysLeft} дн.</span></div>
+        <div class="trophy-hero">
+          <div class="th-top">
+            <div class="th-cup">${curMo.icon}</div>
+            <div style="flex:1;min-width:0">
+              <div style="font-size:16px;font-weight:900;color:var(--text)">${curMo.full}</div>
+              <div style="font-size:12px;color:var(--accent);font-weight:800">${curMo.theme} • Награда +150 🎵</div>
+              <div style="font-size:11px;color:var(--muted);margin-top:3px">Закрывай дейлики (+1 балл), чтобы открыть кубок во вкладке «Ачивки»</div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:800;margin-bottom:5px">
+            <span>Прогресс месяца</span><span style="color:var(--accent)">${moPts} / ${MONTHLY_GOAL}</span>
+          </div>
+          <div class="bar-bg"><div class="bar-fill" style="width:${Math.round((moPts / MONTHLY_GOAL) * 100)}%"></div></div>
+          ${moGot ? '<div style="margin-top:10px;font-size:12px;font-weight:900;color:var(--success)">🏆 Кубок получен! Смотри во вкладке «Ачивки»</div>'
+            : (moPts >= MONTHLY_GOAL ? '<button class="btn gold full" id="claim-trophy" style="margin-top:10px">Забрать кубок и +150 🎵</button>' : '')}
+        </div>`;
+    } else {
+      const achs = getAchievementsList(learnedW);
+      const gotAchs = achs.filter(a => a.cur >= a.goal).length;
+      subHtml = `
+        <div class="quest-sec" style="margin-top:4px"><span>Достижения</span><span>${gotAchs}/${achs.length}</span></div>
+        ${achs.map(a => {
+          const got = a.cur >= a.goal;
+          const pct = Math.round((a.cur / Math.max(1, a.goal)) * 100);
+          return `<div class="ach-card ${got ? 'got' : ''}">
+            <div class="ach-ico">${a.icon}</div>
+            <div style="flex:1;min-width:0">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+                <div style="font-size:13.5px;font-weight:900;color:var(--text)">${a.title}</div>
+                <div style="font-size:11px;font-weight:900;color:${got ? 'var(--success)' : 'var(--muted)'}">${got ? '✓ Получено' : `${a.cur}/${a.goal}`}</div>
+              </div>
+              <div style="font-size:11.5px;color:var(--muted);margin:2px 0 6px">${a.desc}</div>
+              <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
+            </div>
+          </div>`;
+        }).join('')}
+
+        <div class="quest-sec"><span>Кубки месяца ${curYr}</span><span>${st.monthlyBadges.length}/12</span></div>
+        <div class="shelf-grid">${MONTHS.map(mo => {
+          const got = st.monthlyBadges.includes(`${curYr}-${mo.m}`), isCur = mo.m === curMoIdx;
+          return `<div class="shelf-slot ${got ? 'got' : (isCur ? 'cur' : '')}">
+            <div style="font-size:22px">${(got || isCur) ? mo.icon : '🔒'}</div>
+            <div style="font-size:10px;font-weight:800;margin-top:3px;color:var(--text)">${mo.name}</div>
+          </div>`;
+        }).join('')}</div>`;
+    }
 
     screen.innerHTML = `
       <div class="prof-card">
@@ -1107,46 +1257,14 @@
         </div>
       </div>
 
-      <div class="quest-sec"><span>Ежедневные квесты</span><span>${dCnt}/5</span></div>
-      ${DAILY_QUESTS.map(q => `<div class="q-row ${isQuestDone(q) ? 'done' : ''}">
-        <div><div style="font-size:13px;font-weight:800">${isQuestDone(q) ? '✓ ' : ''}${q.title}</div><div style="font-size:11px;color:var(--muted)">${q.desc} • +${q.coins} 🎵</div></div>
-        <div style="font-size:12px;font-weight:900;color:var(--accent)">${Math.min(q.val(st.daily), q.goal)}/${q.goal}</div>
-      </div>`).join('')}
-      ${dCnt === 5 && !st.daily.claimed ? '<button class="btn gold full" id="claim-daily">Забрать бонус дня (+50 🎵 • +50 XP)</button>' : ''}
-
-      <div class="quest-sec"><span>Недельный челлендж</span><span>${wCnt}/5 дней</span></div>
-      <div class="q-row ${st.weekly.claimed ? 'done' : ''}">
-        <div><div style="font-size:13px;font-weight:800">5 дней с уроками → +40 🎵</div></div>
-        ${wCnt >= 5 && !st.weekly.claimed ? '<button class="btn gold" style="padding:7px 12px;font-size:12px" id="claim-weekly">Забрать</button>' : `<span style="font-size:12px;font-weight:800;color:var(--muted)">${st.weekly.claimed ? '✓' : wCnt + '/5'}</span>`}
+      <div class="mode-switch">
+        <button class="mode-btn ${profileSubTab === 'quests' ? 'active' : ''}" id="prof-tab-q">Квесты</button>
+        <button class="mode-btn ${profileSubTab === 'achievements' ? 'active' : ''}" id="prof-tab-a">Ачивки</button>
       </div>
+      ${subHtml}`;
 
-      <div class="quest-sec"><span>Кубок месяца</span><span>Осталось ${daysLeft} дн.</span></div>
-      <div class="trophy-hero">
-        <div class="th-top">
-          <div class="th-cup">${curMo.icon}</div>
-          <div style="flex:1;min-width:0">
-            <div style="font-size:16px;font-weight:900;color:var(--text)">${curMo.full}</div>
-            <div style="font-size:12px;color:var(--accent);font-weight:800">${curMo.theme} • Награда +150 🎵</div>
-            <div style="font-size:11px;color:var(--muted);margin-top:3px">Закрывай дейлики (+1 балл за квест), чтобы поставить кубок на полку</div>
-          </div>
-        </div>
-        <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:800;margin-bottom:5px">
-          <span>Прогресс месяца</span><span style="color:var(--accent)">${moPts} / ${MONTHLY_GOAL}</span>
-        </div>
-        <div class="bar-bg"><div class="bar-fill" style="width:${Math.round((moPts / MONTHLY_GOAL) * 100)}%"></div></div>
-        ${moGot ? '<div style="margin-top:10px;font-size:12px;font-weight:900;color:var(--success)">🏆 Кубок уже на твоей полке!</div>'
-          : (moPts >= MONTHLY_GOAL ? '<button class="btn gold full" id="claim-trophy" style="margin-top:10px">Забрать кубок и +150 🎵</button>' : '')}
-      </div>
-
-      <div class="quest-sec"><span>Полка кубков ${curYr}</span><span>${st.monthlyBadges.length}/12</span></div>
-      <div class="shelf-grid">${MONTHS.map(mo => {
-        const got = st.monthlyBadges.includes(`${curYr}-${mo.m}`), isCur = mo.m === curMoIdx;
-        return `<div class="shelf-slot ${got ? 'got' : (isCur ? 'cur' : '')}">
-          <div style="font-size:22px">${(got || isCur) ? mo.icon : '🔒'}</div>
-          <div style="font-size:10px;font-weight:800;margin-top:3px;color:var(--text)">${mo.name}</div>
-        </div>`;
-      }).join('')}</div>`;
-
+    document.getElementById('prof-tab-q').onclick = () => { haptic('light'); profileSubTab = 'quests'; window.renderBinder(); };
+    document.getElementById('prof-tab-a').onclick = () => { haptic('light'); profileSubTab = 'achievements'; window.renderBinder(); };
     document.getElementById('prof-rename').onclick = () => {
       const modal = document.getElementById('pack-modal');
       modal.classList.add('open');
@@ -1168,7 +1286,7 @@
     if (ct) ct.onclick = () => {
       if (!st.monthlyBadges.includes(moKey)) st.monthlyBadges.push(moKey);
       st.coins += 150; save(); haptic('ok'); sfx('win'); fireConfetti();
-      showToast(`🏆 ${curMo.full} на полке! +150 🎵`);
+      showToast(`🏆 ${curMo.full} получен! +150 🎵`);
       window.renderBinder();
     };
   };
