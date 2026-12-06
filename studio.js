@@ -255,7 +255,7 @@
     const hc = AVATAR_OPTS.hairColor.find(x => x.id === a.hairColor) || AVATAR_OPTS.hairColor[0];
     const hairLayer = (file) => {
       if (!file) return '';
-      const url = `img/avatar/hair/${file}?v=2`;
+      const url = `img/avatar/hair/${file}?v=3`;
       return `<div class="av-layer av-hair-tint" style="background:${hc.color};-webkit-mask-image:url('${url}');mask-image:url('${url}')"><img src="${url}" alt="" class="av-layer" onerror="this.parentElement.style.display='none'"></div>`;
     };
     const backLayer = hairLayer(hair.back);
