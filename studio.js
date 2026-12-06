@@ -126,7 +126,7 @@
       { id: 'comma',    label: 'Пробор',     front: 'short_man.png',         back: null,                  price: 0 },
       { id: 'short',    label: 'С чёлкой',   front: 'man_vawes.png',         back: null,                  price: 0 },
       { id: 'crop',     label: 'Кроп',       front: 'hair_short_fringe.png', back: null,                  price: 0 },
-      { id: 'curly',    label: 'Кудри',      front: 'man_vawes_short.png',   back: null,                  price: 0 },
+      { id: 'curly',    label: 'Кудри',      front: 'man_vawes_short_front.svg', back: 'man_vawes_short_back.svg', price: 0 },
       { id: 'curtains', label: 'Шторки',     front: 'hair_medium_parted.png',back: null,                  price: 0 },
       { id: 'ponytail', label: 'Хвост',      front: 'long_braid.png',        back: null,                  price: 70 },
       { id: 'half_bun', label: 'Пучок верх', front: 'hair_halfup_bun.png',   back: null,                  price: 80 },
