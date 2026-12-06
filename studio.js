@@ -119,19 +119,22 @@
       { id: 'wink',    label: 'Подмиг',   price: 0 },
       { id: 'sparkle', label: 'Звёзды',   price: 60 }
     ],
-    hair: [
-      { id: 'waves',    label: 'Волны',      front: 'long_hair_front.png',   back: 'long_hair_back.png',  price: 0 },
-      { id: 'bob',      label: 'Каре',       front: 'short_hair_front.png',  back: 'short_hair_back.png', price: 0 },
-      { id: 'buns',     label: 'Пучки',      front: 'short_bun.png',         back: null,                  price: 0 },
-      { id: 'comma',    label: 'Пробор',     front: 'short_man.png',         back: null,                  price: 0 },
-      { id: 'short',    label: 'С чёлкой',   front: 'man_vawes.png',         back: null,                  price: 0 },
-      { id: 'crop',     label: 'Кроп',       front: 'hair_short_fringe.png', back: null,                  price: 0 },
-      { id: 'curly',    label: 'Кудри',      front: 'man_vawes_short_front.svg', back: 'man_vawes_short_back.svg', price: 0 },
-      { id: 'curtains', label: 'Шторки',     front: 'hair_medium_parted.png',back: null,                  price: 0 },
-      { id: 'ponytail', label: 'Хвост',      front: 'long_braid.png',        back: null,                  price: 70 },
-      { id: 'half_bun', label: 'Пучок верх', front: 'hair_halfup_bun.png',   back: null,                  price: 80 },
-      { id: 'slick',    label: 'Назад',      front: 'brushed_back_man.png',  back: null,                  price: 90 },
-      { id: 'mullet',   label: 'Маллет',     front: 'waves_front.png',       back: null,                  price: 100 }
+   hair: [
+      // Двухслойные (front + back)
+      { id: 'curly',         label: 'Кудри',         front: 'man_vawes_short_front.svg',    back: 'man_vawes_short_back.svg',    price: 0 },
+      { id: 'long_waves',    label: 'Длинные волны', front: 'long_hair_front.svg',          back: 'long_hair_back.svg',          price: 0 },
+      { id: 'bob',           label: 'Каре',          front: 'short_hair_front.svg',         back: 'short_hair_back.svg',         price: 0 },
+      { id: 'halfup_bun',    label: 'Пучок сверху',  front: 'hair_halfup_bun_front.svg',    back: 'hair_halfup_bun_back.svg',    price: 60 },
+      { id: 'medium_parted', label: 'Шторки',        front: 'hair_medium_parted_front.svg', back: 'hair_medium_parted_back.svg', price: 60 },
+      { id: 'ponytail',      label: 'Высокий хвост', front: 'long_braid_front.svg',         back: 'long_braid_back.svg',         price: 80 },
+
+      // Однослойные (back: null)
+      { id: 'double_buns',   label: 'Два пучка',     front: 'short_bun.svg',                back: null,                          price: 80 },
+      { id: 'short_fringe',  label: 'Кроп',          front: 'hair_short_fringe.svg',        back: null,                          price: 0 },
+      { id: 'brushed_back',  label: 'Зачёс назад',   front: 'brushed_back_man.svg',         back: null,                          price: 60 },
+      { id: 'man_waves',     label: 'Волны',         front: 'man_vawes.svg',                back: null,                          price: 0 },
+      { id: 'comma',         label: 'Запятая',       front: 'short_man.svg',                back: null,                          price: 60 },
+      { id: 'messy',         label: 'Растрёпанные',  front: 'waves_front.svg',              back: null,                          price: 0 },
     ],
     hairColor: [
       { id: 'hc_espresso', label: 'Эспрессо', color: '#332622', price: 0 },
