@@ -263,7 +263,7 @@
 
     return `<div class="av-stack" style="${wrapStyle}">
       ${backLayer}
-      <img src="img/avatar/skin/${skin.id}.png" alt="" class="av-layer" onerror="this.style.display='none'">
+      <img src="img/avatar/skin/${skin.id}.svg" alt="" class="av-layer" onerror="this.style.display='none'">
       <svg viewBox="0 0 500 500" class="av-layer">${outfitSvg}${eyesSvg}${mouthSvg}</svg>
       ${frontLayer}
       ${accSvg ? `<svg viewBox="0 0 500 500" class="av-layer">${accSvg}</svg>` : ''}
